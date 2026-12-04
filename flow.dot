@@ -1,0 +1,7 @@
+digraph G {
+ graph [bgcolor="white", nodesep=.35, ranksep=.40, splines=ortho];
+ node [fontname="DejaVu Sans", fontsize=12, shape=box, color=black, margin=".15,.10"];
+ edge [fontname="DejaVu Sans", fontsize=10, arrowsize=.65];
+ start [label="Начало",shape=oval]; input [label="a, N",shape=parallelogram]; init [label="C := 0; M := 0; i := 1"]; outer [label="i < N?",shape=diamond]; j [label="j := i"]; inner [label="j > 0?",shape=diamond]; c [label="C := C + 1"]; cmp [label="a[j−1] < a[j]?",shape=diamond]; swap [label="Обмен a[j−1] и a[j]\nM := M + 1; j := j − 1"]; inc [label="i := i + 1"]; output [label="a, C, M",shape=parallelogram]; end [label="Конец",shape=oval];
+ start -> input -> init -> outer; outer -> j [xlabel="Да"]; outer -> output [xlabel="Нет"]; output -> end; j -> inner; inner -> c [xlabel="Да"]; inner -> inc [xlabel="Нет"]; c -> cmp; cmp -> swap [xlabel="Да"]; cmp -> inc [xlabel="Нет"]; swap -> inner; inc -> outer;
+}
